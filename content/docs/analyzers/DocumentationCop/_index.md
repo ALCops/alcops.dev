@@ -20,3 +20,4 @@ DocumentationCop inspects comments and XML documentation. It flags public proced
 | [DC0008](dc0008/) | Internal objects must include XML documentation comments | Hidden | ✓ | |
 | [DC0009](dc0009/) | Events must include XML documentation comments | Hidden | ✓ | |
 | [DC0010](dc0010/) | Internal events must include XML documentation comments | Hidden | ✓ | |
+| [DC0011](dc0011/) | Pragma that disables warnings should have a comment explaining why | Info | ✓ | |
