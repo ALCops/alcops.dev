@@ -71,11 +71,18 @@ jobs:
         run: "if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then npm ci; fi"
       - name: Put Dart Sass on PATH
         # Hugo transpiles Docsy's SCSS by calling the `sass` executable from PATH.
-        # Use the one npm ci just installed from the sass-embedded devDependency, so
-        # CI and local builds share the lock-file version. A system-wide install
-        # (e.g. the dart-sass snap) floats to the latest major instead: Sass 2
-        # removed red()/green()/blue(), which Bootstrap 5.3 still calls.
-        run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+        # Use the native Dart Sass that npm ci just installed with the sass-embedded
+        # devDependency, so CI and local builds share the lock-file version. Point at
+        # the platform package, not node_modules/.bin: the .bin entry is a Node
+        # wrapper that Hugo's embedded protocol fails through ("unexpected EOF").
+        # A system-wide install (e.g. the dart-sass snap) floats to the latest
+        # major instead: Sass 2 removed red()/green()/blue(), which Bootstrap 5.3
+        # still calls.
+        run: |
+          sass_dir="$GITHUB_WORKSPACE/node_modules/sass-embedded-linux-x64/dart-sass"
+          test -x "$sass_dir/sass"
+          "$sass_dir/sass" --version
+          echo "$sass_dir" >> "$GITHUB_PATH"
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
