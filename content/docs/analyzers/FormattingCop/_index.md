@@ -17,3 +17,4 @@ FormattingCop inspects layout: casing, spacing, blank lines and ordering. The ru
 | [FC0005](fc0005/) | Use parenthesis for method calls instead of assignment syntax | Warning | ✓ | ✓ |
 | [FC0006](fc0006/) | Permission values should be lowercase | Info | ✓ | ✓ |
 | [FC0007](fc0007/) | Statement blocks should be separated by a blank line | Info | | |
+| [FC0008](fc0008/) | The 'then' and 'begin' keywords should end the line | Warning | ✓ | |
