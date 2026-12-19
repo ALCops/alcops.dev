@@ -39,6 +39,11 @@ updates:
       # regenerated in CI; bump them by upgrading Docsy through gomod instead.
       - dependency-name: "bootstrap"
       - dependency-name: "@fortawesome/fontawesome-free"
+      # Docsy's SCSS (and the Bootstrap it builds on) must support a new Sass
+      # major before we can move to it. Take major bumps deliberately, in step
+      # with Docsy, rather than through the grouped weekly update.
+      - dependency-name: "sass-embedded"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-dependencies:
         patterns:
