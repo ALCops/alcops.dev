@@ -39,9 +39,9 @@ updates:
       # regenerated in CI; bump them by upgrading Docsy through gomod instead.
       - dependency-name: "bootstrap"
       - dependency-name: "@fortawesome/fontawesome-free"
-      # Sass 2 removed the global color functions Bootstrap 5.3 still uses, so a
-      # 2.x bump breaks the build. Drop this once Docsy ships Sass 2 support
-      # (docsy/docsy#2732).
+      # Docsy's SCSS (and the Bootstrap it builds on) must support a new Sass
+      # major before we can move to it. Take major bumps deliberately, in step
+      # with Docsy, rather than through the grouped weekly update.
       - dependency-name: "sass-embedded"
         update-types: ["version-update:semver-major"]
     groups:
