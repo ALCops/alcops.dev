@@ -33,8 +33,6 @@ jobs:
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
       - name: Checkout
         uses: actions/checkout@v7
         with:
@@ -71,6 +69,19 @@ jobs:
         run: hugo mod npm pack
       - name: Install Node.js dependencies
         run: "if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then npm ci; fi"
+      - name: Put Dart Sass on PATH
+        # Hugo transpiles Docsy's SCSS by calling the `sass` executable from PATH.
+        # Use the native Dart Sass that npm ci just installed with the sass-embedded
+        # devDependency, so the Sass version is pinned by the lock file, shared with
+        # local builds, and only changes through a reviewed dependency update. A
+        # system-wide install (e.g. a snap) floats to the latest release and can pull
+        # in breaking changes unannounced. Point at the platform package, not
+        # node_modules/.bin: the .bin entry is a Node wrapper Hugo cannot talk to.
+        run: |
+          sass_dir="$GITHUB_WORKSPACE/node_modules/sass-embedded-linux-x64/dart-sass"
+          test -x "$sass_dir/sass"
+          "$sass_dir/sass" --version
+          echo "$sass_dir" >> "$GITHUB_PATH"
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
