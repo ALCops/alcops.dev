@@ -175,6 +175,7 @@ The `Manifest` object configures opt-in ApplicationCop checks for `app.json`. Ea
 | Rule | Manifest property |
 |------|-------------------|
 | [AC0037](../../analyzers/applicationcop/ac0037/) | `publisher` |
+| [AC0040](../../analyzers/applicationcop/ac0040/) | `features` |
 
 {{% alert title="Note" %}}
 The `alcops.json` file is read when the analyzer loads. In VS Code, changes to this file require reloading the window (`Ctrl+Shift+P` → **Developer: Reload Window**) to take effect.
