@@ -185,7 +185,20 @@ npx --yes @alcops/core download `
 
 ### Ruleset in AL-Go
 
-To configure rule severity in AL-Go builds, place a `.ruleset.json` file in your project root. AL-Go picks it up automatically. See [Configuration](../../configuration/) for the file format.
+AL-Go does not look for a ruleset file on its own. A `.ruleset.json` in the repository has no effect on the build until the [`rulesetFile`](https://github.com/microsoft/AL-Go/blob/main/Scenarios/settings.md#rulesetFile) setting names it. The setting is empty by default.
+
+Add it to `.AL-Go/settings.json`:
+
+```json
+{
+  "rulesetFile": "MyApp/.ruleset.json"
+}
+```
+
+- A relative path resolves against the AL-Go project folder: the folder that contains `.AL-Go/settings.json`. The build fails if the file does not exist at that path.
+- When the ruleset references another ruleset by URL in `includedRuleSets`, also set [`enableExternalRulesets`](https://github.com/microsoft/AL-Go/blob/main/Scenarios/settings.md#enableExternalRulesets) to `true`. Workspace compilation (`workspaceCompilation.enabled`) currently ignores this setting and logs a warning, so keep included rulesets local there.
+
+See [Configuration](../../configuration/#ruleset-files-rulesetjson) for the file format.
 
 ## Custom GitHub Actions
 

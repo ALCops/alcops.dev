@@ -182,7 +182,7 @@ The `alcops.json` file is read when the analyzer loads. In VS Code, changes to t
 
 ## Ruleset Files (.ruleset.json)
 
-Ruleset files are the standard Microsoft mechanism for configuring diagnostic severity. Create a `.ruleset.json` file and reference it in your `app.json` or VS Code settings.
+Ruleset files are the standard Microsoft mechanism for configuring diagnostic severity. Create a `.ruleset.json` file and point `al.ruleSetPath` in `.vscode/settings.json` at it. The compiler does not discover ruleset files on its own: CI builds need the path too, e.g. AL-Go's `rulesetFile` setting (see [GitHub](../cicd/github/#ruleset-in-al-go)).
 
 ```json
 {
