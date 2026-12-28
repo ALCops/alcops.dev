@@ -164,13 +164,12 @@ The `Manifest` object configures opt-in ApplicationCop checks for `app.json`. Ea
             "AllowDownloadingSource": false
         },
         "RequiredFeatures": ["NoImplicitWith", "TranslationFile"],
-        "DisallowSuppressWarnings": true,
         "VersionMajorMatchesApplication": true
     }
 }
 ```
 
-`Publisher` and `ContextSensitiveHelpUrl` accept `AllowPattern` and `DisallowPattern` regular expressions. `ResourceExposurePolicy` compares only the boolean flags you configure. `RequiredFeatures` lists compiler feature names from the app manifest; a feature unknown to the compiler version being used is ignored. `DisallowSuppressWarnings` and `VersionMajorMatchesApplication` default to `false`.
+`Publisher` and `ContextSensitiveHelpUrl` accept `AllowPattern` and `DisallowPattern` regular expressions. `ResourceExposurePolicy` compares only the boolean flags you configure. `RequiredFeatures` lists compiler feature names from the app manifest; a feature unknown to the compiler version being used is ignored. `VersionMajorMatchesApplication` defaults to `false`.
 
 | Rule | Manifest property |
 |------|-------------------|
