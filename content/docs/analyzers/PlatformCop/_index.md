@@ -50,3 +50,4 @@ PlatformCop inspects AL code for constructs the platform rejects, ignores, or ex
 | [PC0039](pc0039/) | Translation files must be well-formed | Warning | ✓ | |
 | [PC0040](pc0040/) | TryFunction database write is not rolled back | Warning | ✓ | |
 | [PC0041](pc0041/) | Call may write to the database inside a TryFunction | Hidden | | |
+| [PC0042](pc0042/) | Partial records on setup and reference tables | Info | ✓ | ✓ |
