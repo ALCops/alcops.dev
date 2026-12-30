@@ -164,13 +164,12 @@ The `Manifest` object configures opt-in ApplicationCop checks for `app.json`. Ea
             "AllowDownloadingSource": false
         },
         "RequiredFeatures": ["NoImplicitWith", "TranslationFile"],
-        "DisallowSuppressWarnings": true,
         "VersionMajorMatchesApplication": true
     }
 }
 ```
 
-`Publisher` and `ContextSensitiveHelpUrl` accept `AllowPattern` and `DisallowPattern` regular expressions. `ResourceExposurePolicy` compares only the boolean flags you configure. `RequiredFeatures` lists compiler feature names from the app manifest; a feature unknown to the compiler version being used is ignored. `DisallowSuppressWarnings` and `VersionMajorMatchesApplication` default to `false`.
+`Publisher` and `ContextSensitiveHelpUrl` accept `AllowPattern` and `DisallowPattern` regular expressions. `ResourceExposurePolicy` compares only the boolean flags you configure. `RequiredFeatures` lists compiler feature names from the app manifest; a feature unknown to the compiler version being used is ignored. `VersionMajorMatchesApplication` defaults to `false`.
 
 | Rule | Manifest property |
 |------|-------------------|
@@ -178,6 +177,7 @@ The `Manifest` object configures opt-in ApplicationCop checks for `app.json`. Ea
 | [AC0038](../../analyzers/applicationcop/ac0038/) | `contextSensitiveHelpUrl` |
 | [AC0039](../../analyzers/applicationcop/ac0039/) | `resourceExposurePolicy` |
 | [AC0040](../../analyzers/applicationcop/ac0040/) | `features` |
+| [AC0041](../../analyzers/applicationcop/ac0041/) | `suppressWarnings` |
 
 {{% alert title="Note" %}}
 The `alcops.json` file is read when the analyzer loads. In VS Code, changes to this file require reloading the window (`Ctrl+Shift+P` → **Developer: Reload Window**) to take effect.
