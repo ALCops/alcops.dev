@@ -175,6 +175,8 @@ The `Manifest` object configures opt-in ApplicationCop checks for `app.json`. Ea
 | Rule | Manifest property |
 |------|-------------------|
 | [AC0037](../../analyzers/applicationcop/ac0037/) | `publisher` |
+| [AC0038](../../analyzers/applicationcop/ac0038/) | `contextSensitiveHelpUrl` |
+| [AC0039](../../analyzers/applicationcop/ac0039/) | `resourceExposurePolicy` |
 | [AC0040](../../analyzers/applicationcop/ac0040/) | `features` |
 
 {{% alert title="Note" %}}
@@ -183,7 +185,7 @@ The `alcops.json` file is read when the analyzer loads. In VS Code, changes to t
 
 ## Ruleset Files (.ruleset.json)
 
-Ruleset files are the standard Microsoft mechanism for configuring diagnostic severity. Create a `.ruleset.json` file and reference it in your `app.json` or VS Code settings.
+Ruleset files are the standard Microsoft mechanism for configuring diagnostic severity. Create a `.ruleset.json` file and point `al.ruleSetPath` in `.vscode/settings.json` at it. The compiler does not discover ruleset files on its own: CI builds need the path too, e.g. AL-Go's `rulesetFile` setting (see [GitHub](../cicd/github/#ruleset-in-al-go)).
 
 ```json
 {
