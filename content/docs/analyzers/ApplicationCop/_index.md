@@ -51,5 +51,6 @@ ApplicationCop inspects how objects are modeled: tables, fields, pages, enums, l
 | [AC0039](ac0039/) | Make the app.json resource exposure policy explicit and consistent | Info | — | |
 | [AC0040](ac0040/) | Enable the required app.json compiler features | Info | — | |
 | [AC0041](ac0041/) | Do not suppress warnings through app.json | Info | — | |
+| [AC0042](ac0042/) | Match the app.json version major to the application major | Info | — | |
 
 **Note:** Rules marked with "—" in the Enabled column are disabled by default and must be explicitly enabled in your project's ruleset file.
