@@ -47,6 +47,9 @@ ApplicationCop inspects how objects are modeled: tables, fields, pages, enums, l
 | [AC0035](ac0035/) | Rest Client is not initialized with a custom Http Client Handler | Warning | ✓ | |
 | [AC0036](ac0036/) | Action property duplicates the value of its RunObject target | Info | ✓ | |
 | [AC0037](ac0037/) | Use the configured app.json publisher pattern | Info | — | |
+| [AC0038](ac0038/) | Configure the app.json context-sensitive help URL | Info | — | |
+| [AC0039](ac0039/) | Make the app.json resource exposure policy explicit and consistent | Info | — | |
+| [AC0040](ac0040/) | Enable the required app.json compiler features | Info | — | |
 | [AC0041](ac0041/) | Do not suppress warnings through app.json | Info | — | |
 
 **Note:** Rules marked with "—" in the Enabled column are disabled by default and must be explicitly enabled in your project's ruleset file.
