@@ -49,5 +49,6 @@ ApplicationCop inspects how objects are modeled: tables, fields, pages, enums, l
 | [AC0037](ac0037/) | Use the configured app.json publisher pattern | Info | — | |
 | [AC0038](ac0038/) | Configure the app.json context-sensitive help URL | Info | — | |
 | [AC0039](ac0039/) | Make the app.json resource exposure policy explicit and consistent | Info | — | |
+| [AC0040](ac0040/) | Enable the required app.json compiler features | Info | — | |
 
 **Note:** Rules marked with "—" in the Enabled column are disabled by default and must be explicitly enabled in your project's ruleset file.
