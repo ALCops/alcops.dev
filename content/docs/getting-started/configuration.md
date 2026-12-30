@@ -163,17 +163,21 @@ The `Manifest` object configures opt-in ApplicationCop checks for `app.json`. Ea
             "AllowDebugging": false,
             "AllowDownloadingSource": false
         },
-        "RequiredFeatures": ["NoImplicitWith", "TranslationFile"],
-        "DisallowSuppressWarnings": true
+        "RequiredFeatures": ["NoImplicitWith", "TranslationFile"]
     }
 }
 ```
 
-`Publisher` and `ContextSensitiveHelpUrl` accept `AllowPattern` and `DisallowPattern` regular expressions. `ResourceExposurePolicy` compares only the boolean flags you configure. `RequiredFeatures` lists compiler feature names from the app manifest; a feature unknown to the compiler version being used is ignored. `DisallowSuppressWarnings` defaults to `false`.
+`Publisher` and `ContextSensitiveHelpUrl` accept `AllowPattern` and `DisallowPattern` regular expressions. `ResourceExposurePolicy` compares only the boolean flags you configure. `RequiredFeatures` lists compiler feature names from the app manifest; a feature unknown to the compiler version being used is ignored. AC0041 and AC0042 have no `Manifest` settings: enabling them in the ruleset is enough.
 
 | Rule | Manifest property |
 |------|-------------------|
 | [AC0037](../../analyzers/applicationcop/ac0037/) | `publisher` |
+| [AC0038](../../analyzers/applicationcop/ac0038/) | `contextSensitiveHelpUrl` |
+| [AC0039](../../analyzers/applicationcop/ac0039/) | `resourceExposurePolicy` |
+| [AC0040](../../analyzers/applicationcop/ac0040/) | `features` |
+| [AC0041](../../analyzers/applicationcop/ac0041/) | `suppressWarnings` |
+| [AC0042](../../analyzers/applicationcop/ac0042/) | `version` |
 
 {{% alert title="Note" %}}
 The `alcops.json` file is read when the analyzer loads. In VS Code, changes to this file require reloading the window (`Ctrl+Shift+P` → **Developer: Reload Window**) to take effect.
@@ -181,7 +185,7 @@ The `alcops.json` file is read when the analyzer loads. In VS Code, changes to t
 
 ## Ruleset Files (.ruleset.json)
 
-Ruleset files are the standard Microsoft mechanism for configuring diagnostic severity. Create a `.ruleset.json` file and reference it in your `app.json` or VS Code settings.
+Ruleset files are the standard Microsoft mechanism for configuring diagnostic severity. Create a `.ruleset.json` file and point `al.ruleSetPath` in `.vscode/settings.json` at it. The compiler does not discover ruleset files on its own: CI builds need the path too, e.g. AL-Go's `rulesetFile` setting (see [GitHub](../cicd/github/#ruleset-in-al-go)).
 
 ```json
 {
