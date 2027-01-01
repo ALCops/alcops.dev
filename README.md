@@ -10,9 +10,9 @@ You need the following tools installed before you can run the site locally:
 
 | Tool | Notes |
 |---|---|
-| [Hugo Extended](https://gohugo.io/installation/) | The **Extended** edition is required (Docsy uses SCSS). Minimum version: `0.155.0` |
+| [Hugo](https://gohugo.io/installation/) | Minimum version: `0.173.1`. The standard edition is enough; Hugo no longer has an Extended edition |
 | [Go](https://go.dev/dl/) | Required for Hugo module support |
-| [Node.js](https://nodejs.org/) | Required for PostCSS, which Docsy uses for asset processing |
+| [Node.js](https://nodejs.org/) | Required for PostCSS and Dart Sass, which Docsy uses for asset processing |
 
 > For full details on Docsy's prerequisites, see the [Docsy getting started guide](https://www.docsy.dev/docs/get-started/docsy-as-module/prerequisites-and-installation/).
 
@@ -31,13 +31,15 @@ You need the following tools installed before you can run the site locally:
    npm install
    ```
 
-3. Start the local development server:
+3. Put Dart Sass on your `PATH`. Hugo calls the `sass` executable, which step 2 installed in `node_modules/sass-embedded-<platform>/dart-sass` (for example `sass-embedded-linux-x64` or `sass-embedded-win32-x64`). Add that folder's absolute path to `PATH` (Hugo ignores relative entries); the wrapper in `node_modules/.bin` does not work with Hugo.
+
+4. Start the local development server:
 
    ```bash
    hugo server
    ```
 
-4. Open your browser at `http://localhost:1313`.
+5. Open your browser at `http://localhost:1313`.
 
 Hugo watches for file changes and reloads the browser automatically.
 
