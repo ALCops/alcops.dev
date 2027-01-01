@@ -10,5 +10,5 @@ TestAutomationCop inspects test codeunits and is silent on production code. It f
 
 | ID | Title | Severity | Enabled | Code Fix |
 |---|---|---|---|---|
-| [TA0001](ta0001/) | Global procedures in test codeunits must be test methods | Warning | ✓ | |
+| [TA0001](ta0001/) | Global procedures in test codeunits must be test methods | Info | ✓ | |
 | [TA0002](ta0002/) | Actions cannot be invoked on a part page opened directly through its own TestPage variable | Warning | ✓ | |

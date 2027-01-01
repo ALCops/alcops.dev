@@ -14,6 +14,8 @@ updates:
           - "*"
 
   # Update Go modules (docsy theme)
+  # A Docsy bump must re-sync the two search overrides under assets/ (see
+  # CLAUDE.md, "Offline search overrides") and re-run `npm run check:search`.
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
@@ -44,6 +46,9 @@ updates:
       # with Docsy, rather than through the grouped weekly update.
       - dependency-name: "sass-embedded"
         update-types: ["version-update:semver-major"]
+      # Must match the Lunr version Docsy's head.html loads from unpkg, because
+      # scripts/check-search-ids.js mirrors the site search. Bump it with Docsy.
+      - dependency-name: "lunr"
     groups:
       npm-dependencies:
         patterns:

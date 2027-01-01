@@ -22,7 +22,7 @@ Guides outside the analyzers live in `content/docs/getting-started/` and as stan
 - Rule pages use TOML front matter (`+++`).
 - Section index pages (`_index.md`) and non-rule pages use YAML front matter (`---`).
 
-Every **new** rule page must include the `[params]` table:
+Every rule page must include the `[params]` table:
 
 ```toml
 +++
@@ -48,10 +48,10 @@ linkTitle = 'XX0000'
 
 - `title` is the rule description only, without the rule ID, e.g. `'FlowFields should not be editable'`.
 - `linkTitle` is just the rule ID, e.g. `'PC0001'`.
-- `id` in `[params]` matches the `linkTitle` value and is rendered first in the properties strip.
+- `id` in `[params]` matches the `linkTitle` value and is rendered first in the properties strip. It is also what the site search indexes for the rule ID: a page without it will not rank first for its ID (a body that mentions the ID can still match).
 - The properties strip at the top of each rule page is rendered automatically by `layouts/partials/rule-properties.html` from these params. **Never add a properties table or list manually in the body.**
 - When a rule is **disabled by default** (`isEnabledByDefault: false` in `DiagnosticDescriptors.cs`), set `severity = 'Hidden'` instead of the rule's default severity. This is sufficient — do not add a "disabled by default" note in the page body.
-- Most pages written before the `[params]` schema existed don't have it yet. When editing such a page, adding `[params]` (with values verified against the analyzer source) is welcome but optional; for new pages it is mandatory.
+- Every rule page carries `[params]`, with values verified against the analyzer source. Never remove it: without `id`, the site search no longer ranks the page first for its rule ID, and may not find it at all.
 - All metadata values come from the analyzer C# source, not from memory — see "Analyzer source as source of truth" below.
 
 ## Body structure
