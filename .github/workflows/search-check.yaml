@@ -16,6 +16,12 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  # One run at a time: two runs could otherwise both miss the open issue and
+  # each open their own.
+  group: search-check
+  cancel-in-progress: false
+
 defaults:
   run:
     shell: bash
@@ -60,10 +66,11 @@ jobs:
       - name: Write issue body
         if: steps.search.outputs.exit_code != '0'
         env:
+          REF_NAME: ${{ github.ref_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           {
-            echo "The weekly search check failed in [this run]($RUN_URL)."
+            printf 'The search check failed on `%s` in [this run](%s).\n' "$REF_NAME" "$RUN_URL"
             echo
             echo '```text'
             cat search-check.txt
@@ -73,6 +80,8 @@ jobs:
           ### How to fix
 
           See "Offline search overrides" in `CLAUDE.md` for the files that must stay in sync. To reproduce, run `npm run check:search` locally after a production build (`hugo --minify`).
+
+          Every failing run rewrites this description; keep notes in the comments.
           EOF
           } > search-check-issue.md
       - name: Find open issue

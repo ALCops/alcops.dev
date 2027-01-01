@@ -31,8 +31,18 @@ const FIELD_BOOSTS = {
 const RULE_ID = /^[A-Z]{2}\d{4}$/;
 const RULE_REF = /^\/docs\/analyzers\/[^/]+\/[a-z]{2}\d{4}\/$/;
 
+function printGroup(heading, lines) {
+  console.error(`${heading}\n${lines.map((line) => `  ${line}`).join('\n')}`);
+}
+
+// Aborts the check. A Docsy upgrade is the likely cause when a later step
+// fails outright (renamed index, changed field list), so the drift, computed
+// first below, goes with the message.
 function fail(message) {
   console.error(message);
+  if (docsyDrift.length > 0) {
+    printGroup('Docsy version drift:', docsyDrift);
+  }
   process.exit(1);
 }
 
@@ -137,6 +147,7 @@ function findLunrDrift() {
   ];
 }
 
+const docsyDrift = findDocsyDrift();
 checkFieldList();
 
 const indexFile = path.join(PUBLIC_DIR, findIndexFile());
@@ -228,7 +239,7 @@ const notInContent = [...docs.keys()].filter(
 );
 
 const failures = [
-  ['Docsy version drift:', findDocsyDrift()],
+  ['Docsy version drift:', docsyDrift],
   ['Lunr version drift:', findLunrDrift()],
   [
     'No search index entry has an id:',
@@ -246,7 +257,7 @@ const failures = [
 const ranked = rulePages.size - notIndexed.length - notFirst.length;
 console.log(`${ranked}/${rulePages.size} rank first`);
 for (const [heading, lines] of failures) {
-  console.error(`${heading}\n${lines.map((line) => `  ${line}`).join('\n')}`);
+  printGroup(heading, lines);
 }
 if (failures.length > 0) {
   process.exitCode = 1;
