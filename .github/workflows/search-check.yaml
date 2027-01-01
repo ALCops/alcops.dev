@@ -1,0 +1,99 @@
+# Scheduled search check: searching for a rule ID must return that rule's own
+# page first. Kept OFF the PR gate: the check needs the built site and depends on
+# Lunr's ranking, and a Docsy upgrade or a content change can break search while
+# the build stays green. A weekly run that opens an issue catches that without
+# slowing down every PR.
+# To run it locally: `hugo --minify`, then `npm run check:search`
+# (scripts/check-search-ids.js).
+name: Search check
+
+on:
+  schedule:
+    - cron: '30 6 * * 1' # Mondays, 06:30 UTC (after the link check)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yaml
+    with:
+      upload-site-artifact: true
+
+  check:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Download built site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: public
+      - name: Install Node.js dependencies
+        run: npm ci
+      - name: Check search ranking
+        id: search
+        # Never fails the step: the exit code decides whether an issue is opened.
+        run: |
+          code=0
+          npm run --silent check:search > search-check.txt 2>&1 || code=$?
+          cat search-check.txt
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+      - name: Write issue body
+        if: steps.search.outputs.exit_code != '0'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The weekly search check failed in [this run]($RUN_URL)."
+            echo
+            echo '```text'
+            cat search-check.txt
+            echo '```'
+            echo
+            cat <<'EOF'
+          ### How to fix
+
+          See "Offline search overrides" in `CLAUDE.md` for the files that must stay in sync. To reproduce, run `npm run check:search` locally after a production build (`hugo --minify`).
+          EOF
+          } > search-check-issue.md
+      - name: Find open issue
+        id: issue
+        if: steps.search.outputs.exit_code != '0'
+        # Lists issues instead of searching them: the search index lags behind
+        # newly created issues.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --label search --json number,title \
+            --jq '[.[] | select(.title == "Search check failed") | .number] | min // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - name: Open or update issue
+        if: steps.search.outputs.exit_code != '0'
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: Search check failed
+          content-filepath: ./search-check-issue.md
+          # Empty when there is no open issue yet, which creates one.
+          issue-number: ${{ steps.issue.outputs.number }}
+          labels: |
+            search
+            dependencies
