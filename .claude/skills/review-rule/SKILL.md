@@ -24,7 +24,7 @@ Check the page against every applicable convention in `.claude/rules/rule-pages.
 
 **Front matter**
 - TOML (`+++`); `title` is the rule description only, without the rule ID; `linkTitle` is the bare ID.
-- `[params]` present with valid values: `id` matches `linkTitle`; severity, category from the allowed lists; `codeAction` is a plain bool. A legacy page without `[params]` gets a *suggestion*-level finding, not a must-fix — unless the page is new in this changeset, then it's a must-fix.
+- `[params]` present with valid values: `id` matches `linkTitle`; severity, category from the allowed lists; `codeAction` is a plain bool. A page without `[params]`, or without `id` in it, is always a **must-fix**: the site search ranks the page by that `id`.
 - No manually written properties table in the body (the partial renders it).
 
 **Structure**
@@ -65,7 +65,7 @@ Check the page against every applicable convention in `.claude/rules/rule-pages.
 
 ## Step 3 — Report
 
-Group findings per page. For each finding give `file:line`, a severity — **must-fix** (violates the conventions or contradicts the analyzer source) or **suggestion** (style improvement, legacy `[params]` gap) — and the concrete proposed correction, quoting replacement text where short.
+Group findings per page. For each finding give `file:line`, a severity — **must-fix** (violates the conventions or contradicts the analyzer source) or **suggestion** (style improvement, missing See also links) — and the concrete proposed correction, quoting replacement text where short.
 
 If everything passes, say so explicitly per page.
 
