@@ -35,9 +35,12 @@ function printGroup(heading, lines) {
   console.error(`${heading}\n${lines.map((line) => `  ${line}`).join('\n')}`);
 }
 
+// Filled in before the first check that can abort.
+let docsyDrift = [];
+
 // Aborts the check. A Docsy upgrade is the likely cause when a later step
-// fails outright (renamed index, changed field list), so the drift, computed
-// first below, goes with the message.
+// fails outright (renamed index, changed field list), so the drift goes with
+// the message.
 function fail(message) {
   console.error(message);
   if (docsyDrift.length > 0) {
@@ -82,9 +85,6 @@ function findIndexFile() {
 // Guards against a Docsy re-sync that drops the override's `id` field: the
 // fields the site registers must be the ones indexed below.
 function checkFieldList() {
-  if (!fs.existsSync(SEARCH_SCRIPT)) {
-    fail(`No ${SEARCH_SCRIPT} found. Run this from the repository root.`);
-  }
   const source = fs.readFileSync(SEARCH_SCRIPT, 'utf8');
   // Anchored to the line start, so commented-out fields do not count.
   const calls = source.matchAll(
@@ -147,7 +147,14 @@ function findLunrDrift() {
   ];
 }
 
-const docsyDrift = findDocsyDrift();
+// Before anything that can abort, so a wrong working directory is reported
+// without a false drift.
+for (const required of ['go.mod', SEARCH_SCRIPT, INDEX_TEMPLATE, CONTENT_DIR]) {
+  if (!fs.existsSync(required)) {
+    fail(`No ${required} found. Run this from the repository root.`);
+  }
+}
+docsyDrift = findDocsyDrift();
 checkFieldList();
 
 const indexFile = path.join(PUBLIC_DIR, findIndexFile());
@@ -199,9 +206,6 @@ function findRulePages() {
   return pages;
 }
 
-if (!fs.existsSync(CONTENT_DIR)) {
-  fail(`No ${CONTENT_DIR} folder found. Run this from the repository root.`);
-}
 const rulePages = findRulePages();
 if (rulePages.size === 0) {
   fail(`No rule pages found in ${CONTENT_DIR}.`);
