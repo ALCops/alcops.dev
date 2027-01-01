@@ -4,17 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Documentation site for [ALCops](https://alcops.dev), a collection of code analyzers for the AL programming language (Microsoft Dynamics 365 Business Central). Built with Hugo (Extended) and the Docsy theme. Deployed to GitHub Pages via `.github/workflows/hugo.yaml` on push to `main`.
+Documentation site for [ALCops](https://alcops.dev), a collection of code analyzers for the AL programming language (Microsoft Dynamics 365 Business Central). Built with Hugo (minimum 0.173.1; CI pins its version in `.github/workflows/build.yaml`) and the Docsy theme. Hugo no longer has an extended edition: SCSS is compiled by Dart Sass, which must be on `PATH` as `sass` (see README.md). Deployed to GitHub Pages via `.github/workflows/hugo.yaml` on push to `main`.
 
 ## Commands
 
 ```bash
-npm install          # Install PostCSS dependencies (required once)
+npm install          # Install PostCSS and Dart Sass dependencies (required once)
+                     # Then put the absolute path of node_modules/sass-embedded-<platform>/dart-sass on PATH (see README.md)
 hugo server          # Local dev server at http://localhost:1313
 hugo --minify        # Production build to public/
 ```
 
-There are no tests or linters configured. Verify content changes by running `hugo server` (or `hugo --minify` for a build check). On WSL with Hugo installed on the Windows side (WinGet), the binary is `hugo.exe`.
+There are no tests or linters configured. Verify content changes by running `hugo server` (or `hugo --minify` for a build check). On WSL with Hugo installed on the Windows side (WinGet), the binary is `hugo.exe`. It cannot run the Linux Dart Sass that `npm install` fetches inside WSL: for a checkout on a Windows drive, run `npm install` on the Windows side and add the absolute path of `node_modules/sass-embedded-win32-x64/dart-sass` to the Windows `PATH`.
 
 ## Architecture
 
