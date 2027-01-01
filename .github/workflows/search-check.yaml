@@ -78,13 +78,14 @@ jobs:
       - name: Find open issue
         id: issue
         if: steps.search.outputs.exit_code != '0'
-        # Lists issues instead of searching them: the search index lags behind
-        # newly created issues.
+        # Lists issues through the REST API: `gh issue list` goes through the
+        # search index, which lags behind a freshly created issue. The list
+        # endpoint also returns pull requests, hence the pull_request filter.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          number=$(gh issue list --state open --label search --json number,title \
-            --jq '[.[] | select(.title == "Search check failed") | .number] | min // empty')
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=search&per_page=100" \
+            --jq '[.[] | select(.pull_request == null and .title == "Search check failed") | .number] | min // empty')
           echo "number=$number" >> "$GITHUB_OUTPUT"
       - name: Open or update issue
         if: steps.search.outputs.exit_code != '0'

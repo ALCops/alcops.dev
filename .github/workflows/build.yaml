@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       upload-site-artifact:
-        description: 'Upload ./public as a plain artifact named "site" (for the link checker).'
+        description: 'Upload ./public as a plain artifact named "site" (for the link and search checks).'
         type: boolean
         default: false
 

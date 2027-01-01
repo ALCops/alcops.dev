@@ -19,7 +19,7 @@ const PUBLIC_DIR = 'public';
 const CONTENT_DIR = 'content/docs/analyzers';
 const SEARCH_SCRIPT = 'assets/js/offline-search.js';
 const INDEX_TEMPLATE = 'assets/json/offline-search-index.json';
-const DOCS_PAGE = path.join(PUBLIC_DIR, 'docs', 'index.html');
+const DOCS_PAGE = path.posix.join(PUBLIC_DIR, 'docs', 'index.html');
 const FIELD_BOOSTS = {
   id: 10,
   title: 5,
